@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Valentines Day</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Caveat:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-image: url("bg3.jpg");
+        --env-color: #fcf9f2;
+        --paper-color: #fffaf0;
+        --heart-red: #d64545;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center; /* Keeps it centered vertically */
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+          var(--bg-image);
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        font-family: "Dancing Script", cursive;
+        transition: backdrop-filter 0.5s;
+        padding: 20px;
+      }
+
+      /* Adds a blur to the background when open */
+      body.letter-open {
+        backdrop-filter: blur(8px);
+      }
+
+      .container {
+        position: relative;
+        width: 450px;
+        height: 300px;
+        cursor: pointer;
+        z-index: 10;
+        transition: transform 0.6s ease-in-out;
+      }
+
+      /* Move the envelope down slightly when opening to give the paper space */
+      .container.open {
+        transform: translateY(150px);
+      }
+
+      .envelope {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: var(--env-color);
+        border-radius: 0 0 10px 10px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        z-index: 2;
+      }
+
+      .flap {
+        position: absolute;
+        top: 0;
+        width: 0;
+        height: 0;
+        border-left: 225px solid transparent;
+        border-right: 225px solid transparent;
+        border-top: 180px solid #ede4d9;
+        transform-origin: top;
+        transition:
+          transform 0.7s ease-in-out,
+          z-index 0.3s 0.4s;
+        z-index: 5;
+      }
+
+      .heart {
+        position: absolute;
+        top: 155px;
+        left: calc(50% - 22px);
+        width: 45px;
+        height: 45px;
+        background: var(--heart-red);
+        z-index: 6;
+        transform: rotate(-45deg);
+        transition: all 0.5s ease;
+      }
+      .heart::before,
+      .heart::after {
+        content: "";
+        position: absolute;
+        width: 45px;
+        height: 45px;
+        background: var(--heart-red);
+        border-radius: 50%;
+      }
+      .heart::before {
+        top: -22px;
+        left: 0;
+      }
+      .heart::after {
+        left: 22px;
+        top: 0;
+      }
+
+      .letter-content {
+        position: absolute;
+        top: 10px; /* Anchored to top of envelope */
+        left: 25px;
+        width: 400px;
+        height: 200px; /* Start small */
+        background: var(--paper-color);
+        padding: 40px 25px;
+        box-sizing: border-box;
+        transition:
+          transform 0.8s ease,
+          height 0.8s ease;
+        z-index: 1;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        border: 1px solid #f0e6d2;
+        overflow-y: auto;
+      }
+
+      .poem-display {
+        width: 100%;
+        border: none;
+        background: transparent;
+        font-family: "Caveat", cursive;
+        font-size: 1.4rem;
+        line-height: 1.4;
+        color: #3d2b1f;
+        text-align: center;
+        resize: none;
+        outline: none;
+        white-space: pre-wrap;
+        overflow: hidden;
+      }
+
+      /* Front envelope folds */
+      .envelope::before {
+        content: "";
+        position: absolute;
+        z-index: 4;
+        border-left: 225px solid transparent;
+        border-right: 225px solid transparent;
+        border-bottom: 170px solid var(--env-color);
+        bottom: 0;
+      }
+
+      .envelope::after {
+        content: "";
+        position: absolute;
+        z-index: 3;
+        width: 0;
+        height: 0;
+        border-top: 150px solid transparent;
+        border-bottom: 150px solid transparent;
+        border-left: 225px solid #f2eadf;
+        left: 0;
+        top: 0;
+      }
+
+      /* --- OPEN STATE --- */
+      .container.open .flap {
+        transform: rotateX(180deg);
+        z-index: 0;
+      }
+
+      .container.open .heart {
+        opacity: 0;
+        transform: rotate(-45deg) scale(0);
+      }
+
+      .container.open .letter-content {
+        /* Instead of sliding ONLY up, it slides up and expands down */
+        transform: translateY(-300px);
+        height: 600px;
+        z-index: 10;
+      }
+
+      /* Custom scrollbar for the paper */
+      .letter-content::-webkit-scrollbar {
+        width: 5px;
+      }
+      .letter-content::-webkit-scrollbar-thumb {
+        background: #dcd0c0;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="envelopeBox">
+      <div class="flap"></div>
+      <div class="heart"></div>
+      <div class="envelope"></div>
+
+      <div class="letter-content" id="letterPaper">
+        <div class="poem-display">
+          As the malice of the world befall upon us, As much as it all tries to
+          pull us apart, As much as we think we might splinter under it, Amongst
+          all chaos, something would always tug us closer. There’s always a
+          heave of contentment, An unavoidable and unexplainable chemical
+          imbalance, An anomaly so novel no science may explain, And yet so
+          conventional for it has become wonted. A bond that tightens and grows
+          as unbreakable as C≡O, One that travels dimensions 'cause for every
+          timeline I imagine, I imagine them with you, ones where we’d commit
+          genocide together (most importantly burn Chaitanya and our colleges)
+          Ones where we’d get married and have kids in the basement, Ones where
+          we’d adopt dogs and cats together But most importantly, Ones where the
+          chimken bronchi explode. I love you and I don’t want nothing to break
+          it. Happy Valentines Day 🥹
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const container = document.getElementById("envelopeBox");
+      const body = document.body;
+
+      container.addEventListener("click", () => {
+        const isOpen = container.classList.toggle("open");
+        body.classList.toggle("letter-open");
+      });
+
+      // Prevents closing when clicking the text
+      document.getElementById("letterPaper").addEventListener("click", (e) => {
+        e.stopPropagation();
+      });
+    </script>
+  </body>
+</html>
